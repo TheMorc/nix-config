@@ -123,8 +123,8 @@
   #custom 443 with crazy ssl
   services.nginx.appendHttpConfig = ''
     server {
-        listen       443 ssl;
-        listen       [::]:443 ssl;
+        listen       443 ssl default_server;
+        listen       [::]:443 ssl default_server;
         root         /mini_local/www;
 
         ssl_certificate "/var/lib/acme/biskupova.televiziastb.sk/fullchain.pem";
