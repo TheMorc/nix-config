@@ -47,6 +47,7 @@
     serverAliases = [
       "biskupova.370.network"
       "biskupova.funfeuro.net"
+      "biskupova.morci.at"
       #"176.101.178.133"
     ];
 
@@ -345,6 +346,45 @@
         proxy_connect_timeout 300s;
         proxy_send_timeout    300s;
         proxy_read_timeout    300s;
+      '';
+    };
+  };
+
+  services.nginx.virtualHosts."pax.morci.at" = {
+    enableACME = true;
+    addSSL = true;
+
+    http2 = true;
+
+    root = "/mini_local/www_pax/";
+
+    extraConfig = ''
+      client_max_body_size 50000M;
+      access_log off;
+
+      gzip on;
+      gzip_vary on;
+      gzip_min_length 10240;
+      gzip_proxied expired no-cache no-store private auth;
+      gzip_types text/plain text/css text/xml text/javascript application/x-javascript application/xml;
+      gzip_disable "MSIE [1-6]\.";
+
+      resolver 192.168.1.1 valid=300s;
+    '';
+
+    locations."/" = {
+      index = "index.php";
+      extraConfig = ''
+        autoindex on;
+      '';
+    };
+
+    locations."~ \\.(php|html)$" = {
+      extraConfig = ''
+        include ${pkgs.nginx}/conf/fastcgi.conf;
+        fastcgi_pass unix:${config.services.phpfpm.pools.www.socket};
+        fastcgi_index index.php;
+        fastcgi_read_timeout 300;
       '';
     };
   };
