@@ -109,6 +109,7 @@
       netsurf-browser
       classicube
       inputs.cpupercent.packages.${pkgs.stdenv.hostPlatform.system}.default
+      jq
     ];
 
     lxqt.excludePackages = with pkgs; [
