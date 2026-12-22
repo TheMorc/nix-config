@@ -72,41 +72,32 @@
 
       rflink = {
         port = "/dev/serial/by-id/usb-Arduino__www.arduino.cc__Arduino_Mega_2560_12254501101131795664-if00";
+	
+switch = {
+    devices = {
+      unitec_1804_01 = { };
+      unitec_1804_02 = { };
+      unitec_1804_03 = { };
+      unitec_1804_04 = { };
+    };
+  };
+
+  light = {
+    automatic_add = false;
+  };
+
+  sensor = {
+    automatic_add = false;
+    devices = {
+      cresta_3601_temp = {
+        sensor_type = "temperature";
       };
-
-      switch = [
-        {
-          platform = "rflink";
-          devices = {
-            unitec_1804_01 = { };
-            unitec_1804_02 = { };
-            unitec_1804_03 = { };
-            unitec_1804_04 = { };
-          };
-        }
-      ];
-
-      light = [
-        {
-          platform = "rflink";
-          automatic_add = false;
-        }
-      ];
-
-      sensor = [
-        {
-          platform = "rflink";
-          devices = {
-            cresta_3601_temp = {
-              sensor_type = "temperature";
-            };
-            cresta_3601_hum = {
-              sensor_type = "humidity";
-            };
-          };
-          automatic_add = false;
-        }
-      ];
+      cresta_3601_hum = {
+        sensor_type = "humidity";
+      };
+    };
+  };
+      };
 
       mqtt = {
         sensor = [
