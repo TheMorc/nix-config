@@ -372,6 +372,14 @@
       resolver 192.168.1.1 valid=300s;
     '';
 
+    locations."~ /\\.(?!well-known).*" = {
+      extraConfig = ''
+        autoindex off;
+        deny all;
+        return 404;
+      '';
+    };
+
     locations."/" = {
       index = "index.php";
       extraConfig = ''
